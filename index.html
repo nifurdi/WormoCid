@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>CrvoCid</title>
+<title>WormoCid</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1c0d0a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="CrvoCid">
+<meta name="apple-mobile-web-app-title" content="WormoCid">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <script>
@@ -168,9 +168,9 @@ h2{font:34px/1.05 'Lilita One',sans-serif;margin:0 0 6px}
 
   <div class="ov" id="menu"><canvas id="mbg"></canvas>
     <div class="panel">
-      <div class="head"><h1 class="logo"><svg viewBox="0 0 560 150" role="img" aria-label="CrvoCid">
+      <div class="head"><h1 class="logo"><svg viewBox="0 0 560 150" role="img" aria-label="WormoCid">
         <defs>
-          <text id="lt" x="280" y="116" text-anchor="middle" font-family="Lilita One, Impact, sans-serif" font-size="120" letter-spacing="2">CrvoCid</text>
+          <text id="lt" x="280" y="116" text-anchor="middle" font-family="Lilita One, Impact, sans-serif" font-size="114" letter-spacing="1" textLength="520" lengthAdjust="spacingAndGlyphs">WormoCid</text>
           <linearGradient id="lgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a0"/><stop offset=".33" stop-color="#f5a23c"/><stop offset=".68" stop-color="#c9431d"/><stop offset="1" stop-color="#5e170b"/></linearGradient>
           <linearGradient id="lgE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a1a0c"/><stop offset="1" stop-color="#1c0804"/></linearGradient>
           <filter id="rough" x="-5%" y="-10%" width="110%" height="125%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
@@ -781,8 +781,8 @@ function turnEnd(){if(mode!=='online'){nextTurn();return}
  if(curT===myTeam){if(net.sentSnap!==turnNo){net.sentSnap=turnNo;netSend({snap:makeSnap()})}nextTurn();return}
  const s=net.snaps[turnNo];if(s){delete net.snaps[turnNo];applySnap(s);nextTurn()}else net.waiting=true}
 const GAME_URL=location.href.split('#')[0].split('?')[0];
-async function shareCode(){const code=$('codeOut').textContent,txt='Igraj CrvoCid sa mnom! Otvori igru, odaberi "Na daljinu" i upiši kod '+code+'.\n'+GAME_URL;
- try{if(navigator.share){await navigator.share({title:'CrvoCid',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+async function shareCode(){const code=$('codeOut').textContent,txt='Igraj WormoCid sa mnom! Otvori igru, odaberi "Na daljinu" i upiši kod '+code+'.\n'+GAME_URL;
+ try{if(navigator.share){await navigator.share({title:'WormoCid',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(txt);$('lobbyMsg').textContent='Poruka s kodom je kopirana. Zalijepi je prijatelju.'}catch(e){$('lobbyMsg').textContent='Pošalji prijatelju kod '+code+' i link na igru.'}}
 function showLobby(code,msg){$('shareCode').hidden=!/^[A-Z0-9]{4}$/.test(code);$('lobby').hidden=false;$('menu').hidden=true;$('codeOut').textContent=code;$('lobbyMsg').textContent=msg}
 async function netOpen(role,code){
