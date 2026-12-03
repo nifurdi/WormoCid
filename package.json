@@ -1,7 +1,7 @@
 {
-  "name": "crvocid",
+  "name": "wormocid",
   "version": "1.0.0",
-  "description": "CrvoCid – topnička igra s crvima za dva mobitela: razoriv teren, bazuke, meteori i online igra po kodu.",
+  "description": "WormoCid – topnička igra s crvima za dva mobitela: razoriv teren, bazuke, meteori i online igra po kodu.",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
   "engines": { "node": ">=18" },

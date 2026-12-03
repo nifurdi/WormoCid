@@ -1,4 +1,4 @@
-/* CrvoCid – poslužitelj (Node 18+, bez vanjskih paketa)
+/* WormoCid – poslužitelj (Node 18+, bez vanjskih paketa)
    - poslužuje igru iz mape public/
    - spaja dva mobitela u sobu po kodu (WebSocket) i prosljeđuje poteze */
 'use strict';
@@ -119,4 +119,4 @@ setInterval(() => {
   for (const c of clients) if (now - c.last > 90000) { try { c.sock.destroy(); } catch (e) { /* */ } }
 }, 30000);
 
-server.listen(PORT, () => console.log('CrvoCid radi na portu ' + PORT));
+server.listen(PORT, () => console.log('WormoCid radi na portu ' + PORT));

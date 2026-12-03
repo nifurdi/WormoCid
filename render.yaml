@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: crvocid
+    name: wormocid
     runtime: node
     plan: free
     buildCommand: "true"

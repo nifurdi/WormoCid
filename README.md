@@ -1,4 +1,4 @@
-# CrvoCid
+# WormoCid
 
 Topnička igra s crvima za mobitel: razoriv teren, bazuke, meteori, kiselina, 7 mapa.
 Igra se protiv računala, udvoje na istom mobitelu ili **online** – svatko na svom mobitelu, spajanje po kodu od 4 znaka.
@@ -11,7 +11,7 @@ Igra se protiv računala, udvoje na istom mobitelu ili **online** – svatko na 
 
 ## Objava (jednom)
 
-**Render.com:** New → Blueprint → odaberi ovaj repo (koristi `render.yaml`). Igra će biti na `https://crvocid-xxxx.onrender.com`.
+**Render.com:** New → Blueprint → odaberi ovaj repo (koristi `render.yaml`). Igra će biti na `https://wormocid-xxxx.onrender.com`.
 
 ## Lokalno
 
