@@ -1,0 +1,21 @@
+# CrvoCid
+
+Topnička igra s crvima za mobitel: razoriv teren, bazuke, meteori, kiselina, 7 mapa.
+Igra se protiv računala, udvoje na istom mobitelu ili **online** – svatko na svom mobitelu, spajanje po kodu od 4 znaka.
+
+## Kako radi
+
+- `server.js` (Node 18+, bez vanjskih paketa) poslužuje igru iz `public/` i spaja dva igrača u sobu preko WebSocketa.
+- Igra se instalira kao aplikacija (PWA): na mobitelu „Dodaj na početni zaslon” / „Instaliraj”.
+- **Ažuriranje je automatsko:** svaka nova verzija u ovom repozitoriju sama se objavi na Renderu, a igra je povuče pri sljedećem otvaranju (u izborniku se pojavi gumb „Osvježi”).
+
+## Objava (jednom)
+
+**Render.com:** New → Blueprint → odaberi ovaj repo (koristi `render.yaml`). Igra će biti na `https://crvocid-xxxx.onrender.com`.
+
+## Lokalno
+
+```bash
+node server.js
+# otvori http://localhost:3000
+```
