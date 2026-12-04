@@ -19,3 +19,9 @@ Igra se protiv računala, udvoje na istom mobitelu ili **online** – svatko na 
 node server.js
 # otvori http://localhost:3000
 ```
+
+## Android aplikacija (.apk)
+
+Najnoviji APK: **https://github.com/nifurdi/WormoCid/releases/download/apk/WormoCid.apk**
+
+GitHub ga sam izradi (`.github/workflows/apk.yml`) kad se promijeni mapa `android/`. Aplikacija učitava igru s Rendera, pa se igra u njoj ažurira sama.
