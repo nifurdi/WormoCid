@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <script>
-window.APP_V='1.0.2';
+window.APP_V='1.0.3';
 /* online preko vlastitog poslužitelja (WebSocket), isto sučelje kao "room" */
 window.wsRoom=function(){return{join:function(name){return new Promise((res,rej)=>{
  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';let ws;try{ws=new WebSocket(url)}catch(e){rej(e);return}
@@ -241,7 +241,7 @@ h2{font:34px/1.05 'Lilita One',sans-serif;margin:0 0 6px}
           <linearGradient id="mm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d0d8"/><stop offset=".45" stop-color="#6a737e"/><stop offset="1" stop-color="#262b31"/></linearGradient>
           <radialGradient id="fo" cx=".15" cy=".5" r=".9"><stop offset="0" stop-color="#fff6b0"/><stop offset=".35" stop-color="#ffb52e"/><stop offset=".75" stop-color="#ff5a1a"/><stop offset="1" stop-color="#c81e0a" stop-opacity="0"/></radialGradient>
           <radialGradient id="fi" cx=".1" cy=".5" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#fff07a"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
-          <clipPath id="mclip"><path d="M140 108q34 22 66-4l-2 12q-30 20-62 2z"/></clipPath>
+          <clipPath id="mclip"><path d="M128 110q26 18 54-2l-2 11q-25 17-50 2z"/></clipPath><radialGradient id="mus" cx=".4" cy=".3" r=".75"><stop offset="0" stop-color="#ffe9e2"/><stop offset=".45" stop-color="#f4a2a8"/><stop offset="1" stop-color="#b24e64"/></radialGradient><linearGradient id="msh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2a40" stop-opacity=".55"/><stop offset="1" stop-color="#7a2a40" stop-opacity="0"/></linearGradient>
           <clipPath id="me1"><ellipse cx="138" cy="82" rx="15" ry="19"/></clipPath><clipPath id="me2"><ellipse cx="178" cy="80" rx="17" ry="20"/></clipPath></defs>
         <g stroke="#1f1a17" stroke-linejoin="round" stroke-linecap="round">
           <rect x="62" y="112" width="26" height="92" rx="13" fill="url(#mk)" stroke-width="4"/><rect x="84" y="106" width="26" height="96" rx="13" fill="url(#mk)" stroke-width="4"/>
@@ -253,8 +253,14 @@ h2{font:34px/1.05 'Lilita One',sans-serif;margin:0 0 6px}
           <path d="M120 216q14 6 30 0M118 234q14 6 28 0M133 212v32" stroke="#a84a60" stroke-width="2.6" fill="none" opacity=".8"/>
           <path d="M70 250c-4-10-4-22 0-30M96 244c-6-10-6-24 0-34" stroke="#b8566c" stroke-width="2.6" fill="none" opacity=".7"/>
           <path d="M100 196c-6 16 4 30 22 26" fill="none" stroke="#2a2a2a" stroke-width="9"/><path d="M100 196c-6 16 4 30 22 26" fill="none" stroke="#555" stroke-width="5"/>
+          <g stroke="#8a3a50" stroke-width="2">
+            <path d="M120 140q14-10 32-4q6 14-3 26q-18 6-29-6z" fill="url(#mus)"/><path d="M154 136q20-8 34 4q0 17-12 24q-16 3-22-8z" fill="url(#mus)"/>
+            <path d="M124 160q14 8 26 2M156 162q12 5 22-2" fill="none" stroke="#7a2a40" stroke-opacity=".5" stroke-width="3"/>
+            <g fill="url(#mus)"><rect x="134" y="206" width="15" height="12" rx="5"/><rect x="152" y="205" width="15" height="12" rx="5"/><rect x="133" y="221" width="15" height="12" rx="5"/><rect x="151" y="220" width="15" height="12" rx="5"/><rect x="132" y="236" width="14" height="11" rx="5"/><rect x="149" y="235" width="14" height="11" rx="5"/></g>
+            <path d="M150 205v44" fill="none" stroke="#7a2a40" stroke-opacity=".5" stroke-width="2.5"/>
+          </g>
           <circle cx="152" cy="74" r="54" fill="url(#ms)" stroke-width="5.5"/>
-          <path d="M112 128q40 20 82 0" fill="none" stroke="#a84a60" stroke-width="3" opacity=".6"/>
+          <path d="M108 124q44 26 88 0" fill="none" stroke="url(#msh)" stroke-width="10"/><path d="M112 128q40 20 82 0" fill="none" stroke="#a84a60" stroke-width="3" opacity=".6"/>
           <path d="M106 66q-6 24 6 44" fill="none" stroke="#ffe6e2" stroke-width="5" opacity=".55"/>
           <path d="M102 50q50-24 104-6l-2 17q-52-15-102 7z" fill="url(#mr)" stroke-width="4"/>
           <circle cx="96" cy="62" r="10" fill="url(#mr)" stroke-width="3.5"/>
@@ -266,17 +272,17 @@ h2{font:34px/1.05 'Lilita One',sans-serif;margin:0 0 6px}
           <circle cx="184" cy="86" r="7" fill="#1f1a17" stroke="none"/><circle cx="186" cy="83" r="2.2" fill="#fff" stroke="none"/>
           <path d="M156 79L202 63V50H156z" fill="#ea8c97" stroke="none" clip-path="url(#me2)"/><path d="M158 78l42 -14" stroke-width="4"/>
           <path d="M116 58l34 14" stroke-width="7"/><path d="M156 68l50 -20" stroke-width="7"/>
-          <path d="M140 108q34 22 66-4" fill="none" stroke-width="4"/>
-          <g clip-path="url(#mclip)"><rect x="136" y="100" width="76" height="30" fill="#fff" stroke="none"/><rect x="176" y="100" width="9" height="30" fill="#ffcf3a" stroke="none"/><path d="M154 104v18M165 106v18M176 106v18M186 104v18M196 102v18" stroke-width="1.6"/></g>
-          <path d="M140 108q34 22 66-4l-2 12q-30 20-62 2z" fill="none" stroke-width="3"/>
-          <path d="M136 104q-4 3-5 8M209 100q4 2 5 7" fill="none" stroke-width="2.5"/>
+          <path d="M128 110q26 18 54-2" fill="none" stroke-width="4"/>
+          <g clip-path="url(#mclip)"><rect x="124" y="100" width="62" height="32" fill="#fff" stroke="none"/><rect x="158" y="100" width="8" height="32" fill="#ffcf3a" stroke="none"/><path d="M139 108v16M148 110v16M158 110v16M166 110v16M175 106v16" stroke-width="1.6"/></g>
+          <path d="M128 110q26 18 54-2l-2 11q-25 17-50 2z" fill="none" stroke-width="3"/>
+          <path d="M125 106q-4 3-4 8M185 104q4 2 4 7" fill="none" stroke-width="2.5"/>
           <path d="M184 152l-62 82" stroke="#3a2614" stroke-width="15"/><path d="M184 152l-62 82" stroke="#6b4a26" stroke-width="10"/>
           <g fill="#e2b445" stroke-width="1.8"><rect x="166" y="166" width="7" height="14" rx="3" transform="rotate(37 169 173)"/><rect x="156" y="180" width="7" height="14" rx="3" transform="rotate(37 159 187)"/></g>
           <path d="M114 150q-34 10-30 44" fill="none" stroke-width="32"/><path d="M114 150q-34 10-30 44" fill="none" stroke="url(#mu)" stroke-width="24"/>
-          <ellipse cx="94" cy="164" rx="18" ry="12" transform="rotate(-60 94 164)" fill="url(#mu)" stroke-width="3.5"/>
-          <path d="M84 194q18 10 40 6" fill="none" stroke-width="28"/><path d="M84 194q18 10 40 6" fill="none" stroke="url(#mu)" stroke-width="21"/>
+          <ellipse cx="112" cy="146" rx="17" ry="14" fill="url(#mus)" stroke-width="3.5"/><ellipse cx="94" cy="166" rx="20" ry="14" transform="rotate(-60 94 166)" fill="url(#mus)" stroke-width="3.5"/><ellipse cx="90" cy="160" rx="6" ry="3" transform="rotate(-60 90 160)" fill="#fff" stroke="none" opacity=".55"/><path d="M84 178q6 8 16 8" fill="none" stroke="#7a2a40" stroke-width="2" opacity=".6"/>
+          <path d="M84 194q18 10 40 6" fill="none" stroke-width="30"/><path d="M84 194q18 10 40 6" fill="none" stroke="url(#mu)" stroke-width="23"/><path d="M92 192q10 6 24 4M96 199q8 3 16 2" fill="none" stroke="#9a3f58" stroke-width="1.6" opacity=".8"/>
           <path d="M186 152q34 12 36 46" fill="none" stroke-width="34"/><path d="M186 152q34 12 36 46" fill="none" stroke="url(#mu)" stroke-width="26"/>
-          <ellipse cx="208" cy="164" rx="22" ry="14" transform="rotate(30 208 164)" fill="url(#mu)" stroke-width="3.5"/><path d="M198 158q8-6 16 2" stroke="#a84a60" stroke-width="2" fill="none"/>
+          <ellipse cx="188" cy="148" rx="18" ry="15" fill="url(#mus)" stroke-width="3.5"/><ellipse cx="210" cy="166" rx="24" ry="16" transform="rotate(32 210 166)" fill="url(#mus)" stroke-width="3.5"/><ellipse cx="206" cy="158" rx="8" ry="3.5" transform="rotate(32 206 158)" fill="#fff" stroke="none" opacity=".55"/><path d="M196 176q10 8 22 6" fill="none" stroke="#7a2a40" stroke-width="2" opacity=".6"/><path d="M212 170q4 8 2 18M218 172q3 6 1 12" fill="none" stroke="#9a3f58" stroke-width="1.6" opacity=".8"/>
           <g>
             <rect x="112" y="178" width="118" height="24" rx="7" fill="url(#mm)" stroke-width="4.5"/>
             <path d="M122 184h96" stroke="#eef2f6" stroke-width="2" opacity=".6"/>
@@ -1505,7 +1511,7 @@ requestAnimationFrame(loop);
 </script>
 
 <div id="upd" hidden style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:#ffd23f;color:#1f1a17;border:3px solid #1f1a17;border-radius:14px;padding:10px 14px;font:800 15px Nunito,sans-serif;box-shadow:0 4px 0 #1f1a17;display:flex;gap:10px;align-items:center">Nova verzija igre je spremna <button id="updBtn" style="font:inherit;background:#6bd04f;border:2px solid #1f1a17;border-radius:10px;padding:6px 12px">Osvježi</button></div>
-<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.0.2</div>
+<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.0.3</div>
 <script>
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
