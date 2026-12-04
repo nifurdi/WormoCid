@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <script>
-window.APP_V='1.0.3';
+window.APP_V='1.0.4';
 /* online preko vlastitog poslužitelja (WebSocket), isto sučelje kao "room" */
 window.wsRoom=function(){return{join:function(name){return new Promise((res,rej)=>{
  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';let ws;try{ws=new WebSocket(url)}catch(e){rej(e);return}
@@ -847,7 +847,7 @@ function turnEnd(){if(mode!=='online'){nextTurn();return}
  const s=net.snaps[turnNo];if(s){delete net.snaps[turnNo];applySnap(s);nextTurn()}else net.waiting=true}
 const GAME_URL=location.href.split('#')[0].split('?')[0];
 async function shareCode(){const code=$('codeOut').textContent,txt='Igraj WormoCid sa mnom! Otvori igru, odaberi "Na daljinu" i upiši kod '+code+'.\n'+GAME_URL;
- try{if(navigator.share){await navigator.share({title:'WormoCid',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{if(window.AndroidApp&&AndroidApp.share){AndroidApp.share(txt);return}if(navigator.share){await navigator.share({title:'WormoCid',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(txt);$('lobbyMsg').textContent='Poruka s kodom je kopirana. Zalijepi je prijatelju.'}catch(e){$('lobbyMsg').textContent='Pošalji prijatelju kod '+code+' i link na igru.'}}
 function showLobby(code,msg){$('shareCode').hidden=!/^[A-Z0-9]{4}$/.test(code);$('lobby').hidden=false;$('menu').hidden=true;$('codeOut').textContent=code;$('lobbyMsg').textContent=msg}
 async function netOpen(role,code){
@@ -1470,7 +1470,7 @@ $('resume').onclick=()=>{paused=false;$('pause').hidden=true};
 $('musB').onclick=$('musP').onclick=()=>{audioInit();setMus(!MUS.on)};$('sfxB').onclick=$('sfxP').onclick=()=>setSfx(muted);
 addEventListener('pointerdown',()=>audioInit(),{capture:true});addEventListener('keydown',()=>audioInit(),{capture:true});
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
-function goFS(){const d=document.documentElement;try{if(!document.fullscreenElement&&d.requestFullscreen&&!matchMedia('(display-mode: fullscreen)').matches)d.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
+function goFS(){const d=document.documentElement;if(/WormoCidApp/.test(navigator.userAgent))return;try{if(!document.fullscreenElement&&d.requestFullscreen&&!matchMedia('(display-mode: fullscreen)').matches)d.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
 document.addEventListener('pointerup',function fs1(){goFS();document.removeEventListener('pointerup',fs1)});
 $('rotOk').onclick=()=>{rotOk=true;$('rot').hidden=true};
 const CODE_CH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -1511,13 +1511,13 @@ requestAnimationFrame(loop);
 </script>
 
 <div id="upd" hidden style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:#ffd23f;color:#1f1a17;border:3px solid #1f1a17;border-radius:14px;padding:10px 14px;font:800 15px Nunito,sans-serif;box-shadow:0 4px 0 #1f1a17;display:flex;gap:10px;align-items:center">Nova verzija igre je spremna <button id="updBtn" style="font:inherit;background:#6bd04f;border:2px solid #1f1a17;border-radius:10px;padding:6px 12px">Osvježi</button></div>
-<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.0.3</div>
+<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.0.4</div>
 <script>
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  const upd=document.getElementById('upd');document.getElementById('updBtn').onclick=()=>location.reload();
  let busy=false;async function check(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
-   if(j.v&&j.v!==window.APP_V){const inGame=!document.getElementById('menu').hidden||!document.getElementById('over').hidden;if(inGame)location.reload();else upd.hidden=false}}catch(e){}busy=false}
+   if(j.v&&j.v!==window.APP_V){const inMenu=!document.getElementById('menu').hidden||!document.getElementById('over').hidden;let done=null;try{done=sessionStorage.getItem('rl')}catch(e){}if(inMenu&&done!==j.v){try{sessionStorage.setItem('rl',j.v)}catch(e){}setTimeout(()=>location.reload(),1500)}else upd.hidden=false}}catch(e){}busy=false}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,5*60*1000);setTimeout(check,3000);
 })();
 </script>
