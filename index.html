@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <script>
-window.APP_V='1.4.1';
+window.APP_V='1.4.2';
 /* online preko vlastitog poslužitelja (WebSocket), isto sučelje kao "room" */
 window.wsRoom=function(){return{join:function(name){return new Promise((res,rej)=>{
  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';let ws;try{ws=new WebSocket(url)}catch(e){rej(e);return}
@@ -503,7 +503,8 @@ const tc=document.createElement('canvas');tc.width=W;tc.height=H;const tx=tc.get
 let IMG=tx.createImageData(W,H),I32=new Uint32Array(IMG.data.buffer);
 const shc=document.createElement('canvas');shc.width=W;shc.height=H;const shx=shc.getContext('2d');let SHI=shx.createImageData(W,H),SH32=new Uint32Array(SHI.data.buffer);
 const bgc=document.createElement('canvas');bgc.width=W;bgc.height=H;const bx=bgc.getContext('2d');
-function worldSize(N){const sc=Math.round(cl(.95+.03*N,1.05,1.75)*20)/20;if(sc===SC&&M.length===Math.round(GW*sc)*Math.round(GH*sc))return;SC=sc;W=Math.round(GW*SC);H=Math.round(GH*SC);WATER0=Math.round(860*SC);VMAX=19.2*Math.sqrt(SC);
+let SY=1.25,SEG=1;
+function worldSize(N){const fx=Math.round(cl(.95+.045*N,1.05,2.8)*20)/20,sy=Math.round(cl(1+.009*N,1.05,1.4)*20)/20,nw=Math.round(GW*fx),nh=Math.round(GH*sy);SEG=fx>2.1?3:fx>1.6?2:1;if(nw===W&&nh===H&&M.length===W*H){SC=fx;SY=sy;return}SC=fx;SY=sy;W=nw;H=nh;WATER0=Math.round(860*SY);VMAX=19.2*Math.sqrt(SY);
  M=new Uint8Array(W*H);M0=new Uint8Array(W*H);TEX=new Uint32Array(W*H);BASE=new Uint32Array(W*H);BASE0=new Uint32Array(W*H);
  for(const c of[tc,shc,bgc,dc]){c.width=W;c.height=H}IMG=tx.createImageData(W,H);I32=new Uint32Array(IMG.data.buffer);SHI=shx.createImageData(W,H);SH32=new Uint32Array(SHI.data.buffer)}
 function caveBg(){const im=bx.createImageData(W,H),d=new Uint32Array(im.data.buffer),e=hex(map.e[1]),k=map.night?.8:.6,up=new Int32Array(W*H),dn=new Int32Array(W*H),rt=new Int32Array(W);
@@ -513,12 +514,14 @@ function caveBg(){const im=bx.createImageData(W,H),d=new Uint32Array(im.data.buf
    if((up[i]<150&&dn[i]<150&&L<200&&Rr<200)||(L<70&&Rr<70&&dn[i]<260)){const n=(hs((x>>3)+(y>>3)*131,seed+9)-.5)*16;d[i]=pack(e[0]*k+n,e[1]*k+n,e[2]*k+n)}}}
  bx.putImageData(im,0,0)}
 const sol=(x,y)=>{x=Math.floor(x);y=Math.floor(y);return x<0||x>=W||y<0||y>=H?0:M[y*W+x]};
-function genScaled(m,R,sd){const RW=W,RH=H,RM=M,T=new Uint8Array(GW*GH);W=GW;H=GH;M=T;try{m.gen(R,sd)}finally{W=RW;H=RH;M=RM}
- for(let y=0;y<H;y++){const sy=(y+.5)/SC-.5,y0=cl(Math.floor(sy),0,GH-1),y1=Math.min(GH-1,y0+1),fy=cl(sy-y0,0,1),yn=cl(Math.round(sy),0,GH-1);
-  for(let x=0;x<W;x++){const sx=(x+.5)/SC-.5,x0=cl(Math.floor(sx),0,GW-1),x1=Math.min(GW-1,x0+1),fx=cl(sx-x0,0,1);
+function genScaled(m,R,sd){const RW=W,RH=H,RM=M,segs=[];W=GW;H=GH;try{for(let q=0;q<SEG;q++){M=new Uint8Array(GW*GH);m.gen(R,(sd+q*137)%1000);segs.push(M)}}finally{W=RW;H=RH;M=RM}
+ const segW=W/SEG,SX=segW/GW;
+ for(let q=0;q<SEG;q++){const T=segs[q],xs=Math.round(q*segW),xe=Math.round((q+1)*segW);
+ for(let y=0;y<H;y++){const sy=(y+.5)/SY-.5,y0=cl(Math.floor(sy),0,GH-1),y1=Math.min(GH-1,y0+1),fy=cl(sy-y0,0,1),yn=cl(Math.round(sy),0,GH-1);
+  for(let x=xs;x<xe;x++){const sx=(x-xs+.5)/SX-.5,x0=cl(Math.floor(sx),0,GW-1),x1=Math.min(GW-1,x0+1),fx=cl(sx-x0,0,1);
    const a=T[y0*GW+x0],b=T[y0*GW+x1],c=T[y1*GW+x0],d=T[y1*GW+x1];
    if(!(a|b|c|d)){M[y*W+x]=0;continue}if(a&&b&&c&&d){M[y*W+x]=T[yn*GW+cl(Math.round(sx),0,GW-1)];continue}
-   const o=((a?1:0)*(1-fx)+(b?1:0)*fx)*(1-fy)+((c?1:0)*(1-fx)+(d?1:0)*fx)*fy;M[y*W+x]=o>=.5?(T[yn*GW+cl(Math.round(sx),0,GW-1)]||a||b||c||d):0}}}
+   const o=((a?1:0)*(1-fx)+(b?1:0)*fx)*(1-fy)+((c?1:0)*(1-fx)+(d?1:0)*fx)*fy;M[y*W+x]=o>=.5?(T[yn*GW+cl(Math.round(sx),0,GW-1)]||a||b||c||d):0}}}}
 function gFill(f,t=1){for(let x=0;x<W;x++){const y0=Math.max(0,Math.round(f(x)));for(let y=y0;y<H;y++)M[y*W+x]=t}}
 function gEll(cx,cy,rx,ry,t,s=0,rough=.18){const x0=Math.max(0,Math.floor(cx-rx*1.25)),x1=Math.min(W-1,Math.ceil(cx+rx*1.25)),y0=Math.max(0,Math.floor(cy-ry*1.25)),y1=Math.min(H-1,Math.ceil(cy+ry*1.25));
  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const dx=(x-cx)/rx,dy=(y-cy)/ry,lim=rough?1+(n1(x*.05+y*.031,s)-.5)*rough*2:1;if(dx*dx+dy*dy<lim)M[y*W+x]=t}}
@@ -768,7 +771,8 @@ function wormPhys(w){if(w.hurt>0)w.hurt--;
  if(w.digging)return;if(w.rope){ropeStep(w);return}
  if(w.jet){const me=w===act()&&ctrl(curT);jetThr=0;if(me&&w.jet.fuel>0){if(ropeDir<0){w.vy-=G+.24;w.jet.fuel--;jetThr=1}if(moveDir){w.vx+=moveDir*.14;w.face=moveDir;w.jet.fuel-=.4;jetThr=Math.max(jetThr,.6)}}
   w.vx=cl(w.vx*.985,-3.4,3.4);w.vy=Math.max(w.vy,-3.6);if(jetThr&&frame%2===0)parts.push({x:w.x-w.face*7,y:w.y+8,vx:(Math.random()-.5)*.8,vy:2+Math.random()*1.5,r:4,life:14,max:14,k:'fire'});if(w.jet.fuel<=0&&w.gr){w.jet=null}else if(w.gr&&!jetThr)w.vx=0}
- if(w.bungee&&!w.gr){const b=w.bungee;if(b.ax==null&&w.vy>3.2){b.ax=w.x;b.ay=w.y-8;b.t=0;sfx('hook')}if(b.ax!=null){b.t++;const dx=w.x-b.ax,dy=w.y-b.ay,L=hyp(dx,dy)||1;if(L>80){const f=(L-80)*.05;w.vx-=dx/L*f;w.vy-=dy/L*f}w.vx*=.99;w.vy*=.99;if(b.t>220){w.bungee=null}}}
+ if(w.bungee&&w.gr&&w.bungee.ax==null){w.bungee.gx=w.x;w.bungee.gy=w.y+WR-3}
+ if(w.bungee&&!w.gr){const b=w.bungee;if(b.ax==null&&w.vy>3.2){let ax=b.gx,ay=b.gy;if(ax==null||!sol(ax,ay+5)&&!sol(ax,ay+2)){ax=null;for(let d=WR+2;d<160;d+=2)if(sol(w.x,w.y-d)){ax=w.x;ay=w.y-d+2;break}}if(ax!=null){b.ax=ax;b.ay=ay;b.rest=Math.max(30,hyp(w.x-ax,w.y-ay)+25);b.t=0;sfx('hook')}else w.bungee=null}if(w.bungee&&b.ax!=null){b.t++;const dx=w.x-b.ax,dy=w.y-b.ay,L=hyp(dx,dy)||1;if(L>b.rest){const f=(L-b.rest)*.05;w.vx-=dx/L*f;w.vy-=dy/L*f}w.vx*=.99;w.vy*=.99;if(b.t>220){w.bungee=null}}}
  if(w.bungee&&w.gr&&w.bungee.ax!=null)w.bungee=null;
  if(w.chute&&!w.gr&&w.vy>2.4)w.chuteOpen=1;if(w.chuteOpen){if(w.gr){w.chuteOpen=0;w.chute=0}else{w.vy=Math.min(w.vy,1.25);w.vx+=(wind*.35-w.vx)*.04}}
  if(w.gr){if(!hitsC(w.x,w.y+2,WR)){w.gr=false}else if(w.vx===0&&w.vy===0&&!(w.jet&&jetThr))return}
@@ -1129,11 +1133,11 @@ function update(){frame++;
 
 /* ---------- camera ---------- */
 const fitZ=()=>Math.min(cssW/W,cssH/H),playZ=()=>Math.max(fitZ(),Math.min(.95,cssW/560)*cam.uz);
-function camStep(){const base=cam.ov?fitZ():playZ();let tz=base,f=null,k=.045;const pr=projs.filter(p=>p.k!=='metak'&&p.k!=='flame');
+function camStep(){const base=cam.ov?fitZ():playZ();let tz=base,f=null,k=.03;const pr=projs.filter(p=>p.k!=='metak'&&p.k!=='flame');
  if(S==='menu'||S==='lobby')f={x:W/2+Math.sin(frame*.0025)*W*.42,y:H*.52+Math.sin(frame*.004)*90};
  else if(cam.man>0)cam.man--;
  else if(!cam.ov){
-  if(pr.length){const p=pr[pr.length-1],t=p.tgt!=null?worms[p.tgt]:null;k=.075;if(t&&!t.dead){const dx=Math.abs(t.x-p.x),dy=Math.abs(t.y-p.y);f={x:(p.x+t.x)/2,y:(p.y+t.y)/2};tz=cl(Math.min(cssW/(dx+300),cssH/(dy+230)),base*.55,base*1.55)}else f=p}
+  if(pr.length){const p=pr[pr.length-1],t=p.tgt!=null?worms[p.tgt]:null;k=.06;if(t&&!t.dead){const dx=Math.abs(t.x-p.x),dy=Math.abs(t.y-p.y);f={x:(p.x+t.x)/2,y:(p.y+t.y)/2};tz=cl(Math.min(cssW/(dx+300),cssH/(dy+230)),base*.55,base*1.55)}else f=p}
   else if(camFocus&&camFocus.t>0){f=camFocus.w;tz=base*1.3}
   else if(S==='call'){f=act();tz=base*1.7}
   else if(S==='drop'&&planes.length)f={x:planes[0].x,y:planes[0].y+170};
@@ -1144,7 +1148,7 @@ function camStep(){const base=cam.ov?fitZ():playZ();let tz=base,f=null,k=.045;co
   else if(S==='fire'&&fl){f=act();tz=base*1.15}
   else f=act()}
  if(slowT>0&&!cam.ov)tz*=1.25;tz=Math.min(tz,2.2);
- cam.z+=(tz-cam.z)*.04;
+ cam.z+=(tz-cam.z)*.028;
  if(camFocus&&--camFocus.t<=0)camFocus=null;
  if(f){cam.x+=(f.x-cam.x)*k;cam.y+=(f.y-cam.y)*k}
  const vw=cssW/cam.z,vh=cssH/cam.z;cam.x=vw>=W?W/2:cl(cam.x,vw/2,W-vw/2);cam.y=vh>=H?H-vh/2:cl(cam.y,vh/2-140,H-vh/2)}
@@ -1750,7 +1754,7 @@ requestAnimationFrame(loop);
 </script>
 
 <div id="upd" hidden style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:#ffd23f;color:#1f1a17;border:3px solid #1f1a17;border-radius:14px;padding:10px 14px;font:800 15px Nunito,sans-serif;box-shadow:0 4px 0 #1f1a17;display:flex;gap:10px;align-items:center">Nova verzija igre je spremna <button id="updBtn" style="font:inherit;background:#6bd04f;border:2px solid #1f1a17;border-radius:10px;padding:6px 12px">Osvježi</button></div>
-<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.4.1</div>
+<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.4.2</div>
 <script>
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
