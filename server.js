@@ -10,7 +10,7 @@ const crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 const PUB = path.join(__dirname, 'public');
 const MAX_CLIENTS = 400;
-const ROOM_SIZE = 4;
+const ROOM_SIZE = 6;
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 const server = http.createServer((req, res) => {
