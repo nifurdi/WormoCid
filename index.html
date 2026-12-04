@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <script>
-window.APP_V='1.4.4';
+window.APP_V='1.4.5';
 /* online preko vlastitog poslužitelja (WebSocket), isto sučelje kao "room" */
 window.wsRoom=function(){return{join:function(name){return new Promise((res,rej)=>{
  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';let ws;try{ws=new WebSocket(url)}catch(e){rej(e);return}
@@ -921,7 +921,8 @@ function stepPlane(p){p.x+=p.vx;{const nx=p.k==='drop'?(p.done?null:p.tx):(p.dro
  return p.vx>0?p.x<W+300:p.x>-300}
 
 /* ---------- projectiles ---------- */
-function predict(p){let x=p.x,y=p.y,vx=p.vx,vy=p.vy;const d=PD[p.k];for(let t=1;t<360;t++){if(d.wind)vx+=wind*.05;vy+=G*(d.g||1);const n=Math.max(1,Math.ceil(hyp(vx,vy)/3));for(let i=0;i<n;i++){x+=vx/n;y+=vy/n;if(sol(x,y))return{x,y};for(const w of worms)if(!w.dead&&!(w.id===p.wid&&t<14)&&hyp(w.x-x,w.y-y)<WR+3)return{x,y};if(y>water||x<-300||x>W+300)return{x,y,out:1}}}return{x,y,out:1}}
+function windF(k,d){if(d.wind)return 1.5;if(d.ng||d.windK||d.walk||d.home||k==='kami'||k==='metak')return 0;return d.b!=null?.9:1.1}
+function predict(p){let x=p.x,y=p.y,vx=p.vx,vy=p.vy;const d=PD[p.k];for(let t=1;t<360;t++){vx+=wind*.05*windF(p.k,d);vy+=G*(d.g||1);const n=Math.max(1,Math.ceil(hyp(vx,vy)/3));for(let i=0;i<n;i++){x+=vx/n;y+=vy/n;if(sol(x,y))return{x,y};for(const w of worms)if(!w.dead&&!(w.id===p.wid&&t<14)&&hyp(w.x-x,w.y-y)<WR+3)return{x,y};if(y>water||x<-300||x>W+300)return{x,y,out:1}}}return{x,y,out:1}}
 function aimTarget(p){const r=predict(p),me=worms[p.wid];let best=null,bd=170;for(const w of worms)if(!w.dead&&w!==me){const d=hyp(w.x-r.x,w.y-r.y);if(d<bd){bd=d;best=w}}
  if(!best&&!r.out){bd=420;for(const w of worms)if(!w.dead&&me&&w.team!==me.team){const d=hyp(w.x-r.x,w.y-r.y);if(d<bd){bd=d;best=w}}}p.tgt=best?best.id:null}
 function stepFlame(p){p.t++;p.vx=p.vx*.965+wind*.03;p.vy=p.vy*.965+.07;for(let i=0;i<2;i++){const ox=p.x,oy=p.y;p.x+=p.vx/2;p.y+=p.vy/2;
@@ -954,7 +955,7 @@ function stepP(p){if(p.k==='flame')return stepFlame(p);const d=PD[p.k];if(p.dela
  if(p.k==='sismis'){const far=Math.abs(p.tx-p.x)>110,ta=Math.atan2(p.ty-(far?70:0)-p.y,p.tx-p.x),cu=Math.atan2(p.vy,p.vx);let da=ta-cu;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;let turn=cl(da,-.075,.075);
   const blk=an=>{for(const dd of[10,22,36,54]){const qx=p.x+Math.cos(an)*dd,qy=p.y+Math.sin(an)*dd;if(sol(qx,qy))return true;for(const o of worms)if(!o.dead&&hyp(o.x-p.tx,o.y-p.ty)>34&&hyp(o.x-qx,o.y-qy)<WR+8)return true;for(const o of barrels)if(hyp(o.x-p.tx,o.y-p.ty)>34&&hyp(o.x-qx,o.y-qy)<18)return true}return false};const nearT=hyp(p.tx-p.x,p.ty-p.y)<40;if(p.avT>0&&!nearT){p.avT--;turn=p.av*.24}else if(p.t>2&&!nearT&&blk(cu)){let best=null;for(const o of[.4,-.4,.8,-.8,1.2,-1.2,1.7,-1.7,2.3,-2.3])if(!blk(cu+o)){best=o;break}p.av=best==null?(Math.cos(cu)>=0?-1:1):Math.sign(best);p.avT=Math.min(12,Math.round(Math.abs(best||1.5)/.24)+2);turn=p.av*.24}
   const na=cu+turn,sp=p.t<20?4.2:4.8;p.vx=Math.cos(na)*sp;p.vy=Math.sin(na)*sp;if(p.t%14===0)sfx('flap');if(p.t>540){boomP(p,p.x,p.y);return false}}
- if(d.wind)p.vx+=wind*.05;if(!d.ng)p.vy+=G*(d.g||1);
+ {const wf=windF(p.k,d);if(wf&&!sol(p.x,p.y+3))p.vx+=wind*.05*wf}if(!d.ng)p.vy+=G*(d.g||1);
  const n=Math.max(1,Math.ceil(hyp(p.vx,p.vy)/2));
  for(let i=0;i<n;i++){const ox=p.x,oy=p.y;p.x+=p.vx/n;p.y+=p.vy/n;
   let h=null;if(sol(p.x,p.y))h={k:'t'};else{for(const w of worms)if(!w.dead&&!(w.id===p.wid&&p.t<14)&&hyp(w.x-p.x,w.y-p.y)<WR+3){h={k:'w',w};break}
@@ -1863,7 +1864,7 @@ requestAnimationFrame(loop);
 </script>
 
 <div id="upd" hidden style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:#ffd23f;color:#1f1a17;border:3px solid #1f1a17;border-radius:14px;padding:10px 14px;font:800 15px Nunito,sans-serif;box-shadow:0 4px 0 #1f1a17;display:flex;gap:10px;align-items:center">Nova verzija igre je spremna <button id="updBtn" style="font:inherit;background:#6bd04f;border:2px solid #1f1a17;border-radius:10px;padding:6px 12px">Osvježi</button></div>
-<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.4.4</div>
+<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.4.5</div>
 <script>
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
