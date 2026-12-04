@@ -1,6 +1,6 @@
 # WormoCid
 
-Topnička igra s crvima za mobitel: razoriv teren, bazuke, meteori, kiselina, 7 mapa.
+Topnička igra s crvima za mobitel: razoriv teren, bazuke, meteori, kiselina, 8 mapa.
 Igra se protiv računala, udvoje na istom mobitelu ili **online** – svatko na svom mobitelu, spajanje po kodu od 4 znaka.
 
 ## Kako radi
