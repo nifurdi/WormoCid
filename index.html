@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <script>
-window.APP_V='1.0.1';
+window.APP_V='1.0.2';
 /* online preko vlastitog poslužitelja (WebSocket), isto sučelje kao "room" */
 window.wsRoom=function(){return{join:function(name){return new Promise((res,rej)=>{
  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';let ws;try{ws=new WebSocket(url)}catch(e){rej(e);return}
@@ -142,6 +142,49 @@ h2{font:34px/1.05 'Lilita One',sans-serif;margin:0 0 6px}
 .mv.on{background:var(--y)}
 @media(prefers-reduced-motion:reduce){#banner,.team,.bar i{transition:none}.mascot,.tmr.hot{animation:none}}
 @media(max-height:430px){.mascot{width:clamp(190px,34vw,290px)}.logo svg{width:min(100%,300px)}}
+
+/* ---- naslovnica: cijeli ekran, bez skrolanja ---- */
+#menu{padding:0;overflow:hidden;place-items:stretch;touch-action:manipulation}
+#menu .panel{height:100vh;height:100dvh;width:100%;max-width:1180px;margin:0 auto;display:grid;gap:6px 18px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+ grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"top top" "set maps" "masc maps";overflow:hidden}
+#menu .top{grid-area:top;display:flex;align-items:center;gap:18px;min-width:0}
+#menu .head{flex:none}#menu .logo{max-width:none}#menu .logo svg{width:clamp(170px,30vw,360px);filter:drop-shadow(3px 5px 0 rgba(0,0,0,.6))}
+#menu .lead{margin:0;font-size:13px;line-height:1.35;max-width:56ch;color:#f6e7d8;text-shadow:0 2px 6px rgba(0,0,0,.85)}
+#menu .set{grid-area:set;align-self:start;background:rgba(40,22,16,.34);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(255,222,190,.16);border-radius:16px;padding:6px 10px 6px}
+#menu .row{margin:3px 0;gap:6px;flex-wrap:nowrap}
+#menu .seg{gap:5px;flex-wrap:nowrap}
+#menu .lbl{font-size:13px;min-width:48px}
+#menu .set .btn{font-size:13px;min-height:32px;padding:3px 9px;border-width:2.5px;border-radius:10px;box-shadow:0 3px 0 #000}
+#menu .mascot{grid-area:masc;position:static;width:100%;height:100%;contain:size;min-height:0;max-height:none;margin:0;align-self:stretch;animation:bob 2.6s ease-in-out infinite;transform-origin:30% 95%;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.5));opacity:1;z-index:2}
+#menu .mapcol{grid-area:maps;display:flex;flex-direction:column;min-height:0;min-width:0;container-type:size}
+#menu .maps{flex:1;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:min(calc((100cqh - 92px)/2),calc((100cqw - 24px)/4*.8));align-content:center;gap:8px;margin:4px 0 8px}
+#menu .mapc{height:100%;min-height:0}#menu .mapc canvas{height:100%;aspect-ratio:auto;object-fit:cover}
+#menu .mapc span{font-size:14px}
+#menu .go{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}
+#menu #play{min-height:46px;font-size:21px;padding:6px 34px}
+#menu #netBox{width:100%}#menu #netBox .row{flex-wrap:wrap;justify-content:flex-end}#menu .note{margin:4px 0 0;font-size:12px;color:#f6e7d8;text-align:right;max-width:none}#menu .or{color:#ffd9a8}
+#menu .how{margin:4px 0 0;font-size:13px}#menu .how summary{font-size:13px;color:#ffd9a8}
+#menu .how[open] ol{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,640px);max-height:84dvh;overflow:auto;background:#1c120e;border:2px solid #ffd23f;border-radius:16px;padding:16px 18px 16px 36px;margin:0;z-index:30;color:#fbeee2;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+#menu .how[open] summary::after{content:' ✕';color:#ffd23f}
+@media(orientation:portrait){
+ #menu .panel{grid-template-columns:minmax(0,1fr) minmax(0,.62fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"top masc" "set set" "maps maps";gap:8px 6px}
+ #menu .top{flex-direction:column;align-items:flex-start;gap:6px}#menu .logo svg{width:min(100%,300px)}
+ #menu .mascot{align-self:center;height:22dvh;contain:none;margin-right:-14px}
+ #menu .maps{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min(calc((100cqh - 118px)/4),calc((100cqw - 8px)/2*.62))}
+ #menu .go{justify-content:stretch}#menu #play{flex:1}#menu .note{text-align:left}
+}
+@media(max-height:360px) and (orientation:landscape){#menu .lead{display:none}#menu .set .btn{min-height:29px;font-size:12px}#menu #play{min-height:40px;font-size:18px}}
+.mfl .f1{transform-origin:268px 190px;animation:fl1 .16s ease-in-out infinite alternate}
+.mfl .f2{transform-origin:268px 190px;animation:fl2 .12s ease-in-out infinite alternate}
+.mfl .f3{transform-origin:268px 190px;animation:fl1 .09s ease-in-out infinite alternate}
+@keyframes fl1{from{transform:scale(.86,.8)}to{transform:scale(1.06,1.14)}}
+@keyframes fl2{from{transform:scale(1.04,.9) translateY(1px)}to{transform:scale(.9,1.1) translateY(-1px)}}
+.mfl .e1{animation:em1 .8s linear infinite}.mfl .e2{animation:em2 1s linear .3s infinite}.mfl .e3{animation:em3 .65s linear .15s infinite}
+@keyframes em1{from{transform:translate(0,0);opacity:1}to{transform:translate(86px,-30px);opacity:0}}
+@keyframes em2{from{transform:translate(0,0);opacity:1}to{transform:translate(70px,22px);opacity:0}}
+@keyframes em3{from{transform:translate(0,0);opacity:1}to{transform:translate(96px,-6px);opacity:0}}
+.mpil{animation:pil .2s steps(2) infinite}@keyframes pil{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.mfl *,.mpil{animation:none!important}}
 </style>
 </head>
 <body>
@@ -169,7 +212,7 @@ h2{font:34px/1.05 'Lilita One',sans-serif;margin:0 0 6px}
 
   <div class="ov" id="menu"><canvas id="mbg"></canvas>
     <div class="panel">
-      <div class="head"><h1 class="logo"><svg viewBox="0 0 560 150" role="img" aria-label="WormoCid">
+      <div class="top"><div class="head"><h1 class="logo"><svg viewBox="0 0 560 150" role="img" aria-label="WormoCid">
         <defs>
           <text id="lt" x="280" y="116" text-anchor="middle" font-family="Lilita One, Impact, sans-serif" font-size="114" letter-spacing="1" textLength="520" lengthAdjust="spacingAndGlyphs">WormoCid</text>
           <linearGradient id="lgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a0"/><stop offset=".33" stop-color="#f5a23c"/><stop offset=".68" stop-color="#c9431d"/><stop offset="1" stop-color="#5e170b"/></linearGradient>
@@ -178,92 +221,107 @@ h2{font:34px/1.05 'Lilita One',sans-serif;margin:0 0 6px}
           <filter id="grunge" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .2  0 0 0 0 .06  0 0 0 0 .02  0 0 0 -2.4 1.3" result="sp"/><feComposite in="sp" in2="SourceGraphic" operator="in"/></filter>
           <mask id="holes"><rect width="560" height="150" fill="#fff"/><circle cx="92" cy="56" r="7" fill="#000"/><path d="M83 55l7 -3 2 8z" fill="#000"/><circle cx="206" cy="97" r="6" fill="#000"/><path d="M198 96l6 -3 2 7z" fill="#000"/><circle cx="318" cy="44" r="8" fill="#000"/><path d="M308 43l8 -3 2 9z" fill="#000"/><circle cx="398" cy="92" r="6" fill="#000"/><path d="M390 91l6 -3 2 7z" fill="#000"/><circle cx="478" cy="58" r="7" fill="#000"/><path d="M469 57l7 -3 2 8z" fill="#000"/><circle cx="150" cy="108" r="5" fill="#000"/><path d="M143 107l5 -3 2 6z" fill="#000"/></mask>
         </defs>
+        <g filter="url(#rough)"><use href="#lt" x="5" y="6" fill="#2a0c05" stroke="#1f1a17" stroke-width="10" paint-order="stroke"/><use href="#lt" fill="#5e170b" stroke="#1f1a17" stroke-width="6" paint-order="stroke"/></g>
         <g mask="url(#holes)" filter="url(#rough)">
           <g fill="url(#lgE)"><use href="#lt" x="0.9" y="1.0"/><use href="#lt" x="1.8" y="2.0"/><use href="#lt" x="2.7" y="3.0"/><use href="#lt" x="3.6" y="4.0"/><use href="#lt" x="4.5" y="5.0"/><use href="#lt" x="5.4" y="6.0"/><use href="#lt" x="6.3" y="7.0"/><use href="#lt" x="7.2" y="8.0"/><use href="#lt" x="8.1" y="9.0"/><use href="#lt" x="9.0" y="10.0"/></g>
           <use href="#lt" fill="url(#lgM)" stroke="#1f1a17" stroke-width="5" paint-order="stroke"/>
-          <use href="#lt" fill="#000" filter="url(#grunge)" opacity=".75"/>
+          <use href="#lt" fill="#000" filter="url(#grunge)" opacity=".38"/>
           <use href="#lt" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" x="-1.5" y="-2"/>
           <path d="M60 70l60 -14M240 40l40 30M350 100l70 -40M470 110l40 -28" stroke="rgba(255,240,210,.55)" stroke-width="1.4"/>
         </g>
         <g transform="translate(92 56)"><circle r="8.5" fill="none" stroke="#3a1408" stroke-width="3"/><circle r="10.5" fill="none" stroke="#ffcf8a" stroke-width="1.2" opacity=".6"/><path d="M9 0l12 -4M-9 1l-13 5M0 9l3 12M2 -9l-4 -13" stroke="#2a0f08" stroke-width="1.6" fill="none"/></g><g transform="translate(206 97)"><circle r="7.5" fill="none" stroke="#3a1408" stroke-width="3"/><circle r="9.5" fill="none" stroke="#ffcf8a" stroke-width="1.2" opacity=".6"/><path d="M8 0l11 -4M-8 1l-12 5M0 8l3 11M2 -8l-4 -12" stroke="#2a0f08" stroke-width="1.6" fill="none"/></g><g transform="translate(318 44)"><circle r="9.5" fill="none" stroke="#3a1408" stroke-width="3"/><circle r="11.5" fill="none" stroke="#ffcf8a" stroke-width="1.2" opacity=".6"/><path d="M10 0l13 -4M-10 1l-14 5M0 10l3 13M2 -10l-4 -14" stroke="#2a0f08" stroke-width="1.6" fill="none"/></g><g transform="translate(398 92)"><circle r="7.5" fill="none" stroke="#3a1408" stroke-width="3"/><circle r="9.5" fill="none" stroke="#ffcf8a" stroke-width="1.2" opacity=".6"/><path d="M8 0l11 -4M-8 1l-12 5M0 8l3 11M2 -8l-4 -12" stroke="#2a0f08" stroke-width="1.6" fill="none"/></g><g transform="translate(478 58)"><circle r="8.5" fill="none" stroke="#3a1408" stroke-width="3"/><circle r="10.5" fill="none" stroke="#ffcf8a" stroke-width="1.2" opacity=".6"/><path d="M9 0l12 -4M-9 1l-13 5M0 9l3 12M2 -9l-4 -13" stroke="#2a0f08" stroke-width="1.6" fill="none"/></g><g transform="translate(150 108)"><circle r="6.5" fill="none" stroke="#3a1408" stroke-width="3"/><circle r="8.5" fill="none" stroke="#ffcf8a" stroke-width="1.2" opacity=".6"/><path d="M7 0l10 -4M-7 1l-11 5M0 7l3 10M2 -7l-4 -11" stroke="#2a0f08" stroke-width="1.6" fill="none"/></g>
         <g fill="#9a948e" opacity=".55"><circle cx="322" cy="30" r="5"/><circle cx="327" cy="20" r="7"/><circle cx="321" cy="8" r="9"/></g>
-      "</svg></h1>
-      <svg class="mascot" viewBox="0 0 300 290" aria-hidden="true">
+      </svg></h1></div>
+      <p class="lead">Timovi crva, razoriv teren, špilje i bunkeri, mitraljez, zračni napad i paketi iz aviona. Sruši protivnički tim prije nego on sruši tvoj.</p></div>
+      <svg class="mascot" viewBox="0 0 390 290" aria-hidden="true">
         <defs><radialGradient id="ms" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffdcd2"/><stop offset=".5" stop-color="#f19aa0"/><stop offset="1" stop-color="#a9475c"/></radialGradient>
           <radialGradient id="mu" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe4dc"/><stop offset=".55" stop-color="#ee8f98"/><stop offset="1" stop-color="#9c3e55"/></radialGradient>
-          <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9a5a"/><stop offset=".45" stop-color="#4f5d2c"/><stop offset="1" stop-color="#262e14"/></linearGradient>
           <linearGradient id="mr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a5a"/><stop offset="1" stop-color="#9c1424"/></linearGradient>
-          <linearGradient id="mm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3ad"/><stop offset=".5" stop-color="#4a525c"/><stop offset="1" stop-color="#1c2026"/></linearGradient>
-          <clipPath id="mclip"><path d="M150 112q24 8 50-8l-2 12q-24 11-46 5z"/></clipPath><clipPath id="me"><ellipse cx="178" cy="80" rx="17" ry="20"/></clipPath></defs>
+          <linearGradient id="mk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a0f18"/><stop offset=".35" stop-color="#e2403a"/><stop offset=".6" stop-color="#ff8a74"/><stop offset="1" stop-color="#8e1620"/></linearGradient>
+          <linearGradient id="mm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d0d8"/><stop offset=".45" stop-color="#6a737e"/><stop offset="1" stop-color="#262b31"/></linearGradient>
+          <radialGradient id="fo" cx=".15" cy=".5" r=".9"><stop offset="0" stop-color="#fff6b0"/><stop offset=".35" stop-color="#ffb52e"/><stop offset=".75" stop-color="#ff5a1a"/><stop offset="1" stop-color="#c81e0a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="fi" cx=".1" cy=".5" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#fff07a"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
+          <clipPath id="mclip"><path d="M140 108q34 22 66-4l-2 12q-30 20-62 2z"/></clipPath>
+          <clipPath id="me1"><ellipse cx="138" cy="82" rx="15" ry="19"/></clipPath><clipPath id="me2"><ellipse cx="178" cy="80" rx="17" ry="20"/></clipPath></defs>
         <g stroke="#1f1a17" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="62" y="112" width="26" height="92" rx="13" fill="url(#mk)" stroke-width="4"/><rect x="84" y="106" width="26" height="96" rx="13" fill="url(#mk)" stroke-width="4"/>
+          <path d="M70 118h12M92 112h12" stroke="#ffd0c4" stroke-width="2.5" opacity=".7"/><rect x="91" y="98" width="12" height="10" rx="2" fill="url(#mm)" stroke-width="2.5"/>
           <path d="M94 58q-26-6-48-24q8 26 46 32" fill="url(#mr)" stroke-width="3"/><path d="M94 68q-20 20-48 22q26 6 50-14" fill="url(#mr)" stroke-width="3"/>
           <path d="M42 268c34-2 68-2 92-18 26-18 24-52 20-84-3-24-2-44 6-62" fill="none" stroke-width="74"/>
           <path d="M42 268c34-2 68-2 92-18 26-18 24-52 20-84-3-24-2-44 6-62" fill="none" stroke="url(#ms)" stroke-width="64"/>
           <path d="M66 262c26-1 46-4 62-14 16-11 18-34 16-58" fill="none" stroke="#ffe6e2" stroke-width="11" opacity=".55"/>
-          <path d="M120 196q14 6 30 0M118 214q14 6 30 0M116 232q14 6 28 0M133 192v52" stroke="#a84a60" stroke-width="2.6" fill="none" opacity=".8"/>
+          <path d="M120 216q14 6 30 0M118 234q14 6 28 0M133 212v32" stroke="#a84a60" stroke-width="2.6" fill="none" opacity=".8"/>
           <path d="M70 250c-4-10-4-22 0-30M96 244c-6-10-6-24 0-34" stroke="#b8566c" stroke-width="2.6" fill="none" opacity=".7"/>
+          <path d="M100 196c-6 16 4 30 22 26" fill="none" stroke="#2a2a2a" stroke-width="9"/><path d="M100 196c-6 16 4 30 22 26" fill="none" stroke="#555" stroke-width="5"/>
           <circle cx="152" cy="74" r="54" fill="url(#ms)" stroke-width="5.5"/>
           <path d="M112 128q40 20 82 0" fill="none" stroke="#a84a60" stroke-width="3" opacity=".6"/>
           <path d="M106 66q-6 24 6 44" fill="none" stroke="#ffe6e2" stroke-width="5" opacity=".55"/>
           <path d="M102 50q50-24 104-6l-2 17q-52-15-102 7z" fill="url(#mr)" stroke-width="4"/>
           <circle cx="96" cy="62" r="10" fill="url(#mr)" stroke-width="3.5"/>
           <path d="M110 44l6 15M134 38l3 15M160 36v15M184 39l-2 15" stroke="#7a0c18" stroke-width="2" opacity=".6"/>
-          <path d="M104 76l94-24" stroke-width="3"/>
-          <ellipse cx="138" cy="84" rx="16" ry="18" fill="#1a1716" stroke-width="3.5"/><path d="M130 76q6-4 12 0" stroke="#4a4442" stroke-width="2" fill="none"/>
+          <ellipse cx="138" cy="82" rx="15" ry="19" fill="#fff" stroke-width="4"/>
+          <circle cx="144" cy="88" r="6.5" fill="#1f1a17" stroke="none"/><circle cx="146" cy="85" r="2" fill="#fff" stroke="none"/>
+          <path d="M120 64L160 78V60H120z" fill="#ea8c97" stroke="none" clip-path="url(#me1)"/><path d="M122 67l36 11" stroke-width="4"/>
           <ellipse cx="178" cy="80" rx="17" ry="20" fill="#fff" stroke-width="4"/>
           <circle cx="184" cy="86" r="7" fill="#1f1a17" stroke="none"/><circle cx="186" cy="83" r="2.2" fill="#fff" stroke="none"/>
-          <path d="M156 79L202 63V50H156z" fill="#ea8c97" stroke="none" clip-path="url(#me)"/><path d="M158 78l42 -14" stroke-width="4"/>
-          <path d="M152 66l52 -19" stroke-width="8"/>
-          <path d="M148 114q26 9 54-10" fill="none" stroke-width="4"/>
-          <g clip-path="url(#mclip)"><rect x="146" y="98" width="60" height="24" fill="#fff" stroke="none"/><rect x="174" y="98" width="9" height="24" fill="#ffcf3a" stroke="none"/><path d="M162 100v18M173 100v18M183 100v18M193 98v18" stroke-width="1.6"/></g>
-          <path d="M150 112q24 8 50-8l-2 12q-24 11-46 5z" fill="none" stroke-width="3"/>
-          <path d="M118 110l11 13M120 121l7-5M124 112l-7 5" stroke="#9c3a4e" stroke-width="2.6"/>
-          <path d="M112 150q-36 8-44 40" fill="none" stroke-width="34"/><path d="M112 150q-36 8-44 40" fill="none" stroke="url(#mu)" stroke-width="26"/>
-          <ellipse cx="88" cy="160" rx="20" ry="13" transform="rotate(-25 88 160)" fill="url(#mu)" stroke-width="3.5"/>
-          <path d="M68 190q2-18 16-28" fill="none" stroke-width="28"/><path d="M68 190q2-18 16-28" fill="none" stroke="url(#mu)" stroke-width="21"/>
-          <path d="M184 154q34 12 40 42" fill="none" stroke-width="36"/><path d="M184 154q34 12 40 42" fill="none" stroke="url(#mu)" stroke-width="28"/>
-          <ellipse cx="206" cy="166" rx="22" ry="14" transform="rotate(28 206 166)" fill="url(#mu)" stroke-width="3.5"/>
-          <path d="M198 160q8-6 16 2" stroke="#a84a60" stroke-width="2" fill="none"/><path d="M80 154q6-6 14 0" stroke="#a84a60" stroke-width="2" fill="none"/>
-          <path d="M224 196q4-18-6-30" fill="none" stroke-width="30"/><path d="M224 196q4-18-6-30" fill="none" stroke="url(#mu)" stroke-width="22"/>
-          <path d="M172 144l-58 82" stroke="#3a2614" stroke-width="16"/><path d="M172 144l-58 82" stroke="#6b4a26" stroke-width="11"/>
-          <g fill="#e2b445" stroke-width="1.8"><rect x="156" y="156" width="7" height="14" rx="3" transform="rotate(35 159 163)"/><rect x="146" y="170" width="7" height="14" rx="3" transform="rotate(35 149 177)"/><rect x="136" y="184" width="7" height="14" rx="3" transform="rotate(35 139 191)"/><rect x="126" y="198" width="7" height="14" rx="3" transform="rotate(35 129 205)"/></g>
-          <g transform="translate(110 232)"><circle r="11" fill="#4f5d2c" stroke-width="3"/><path d="M-7 -4h14M-8 2h16" stroke="#262e14" stroke-width="1.6"/><rect x="-4" y="-18" width="8" height="7" fill="#8a96a3" stroke-width="2"/><circle cx="7" cy="-18" r="4" fill="none" stroke-width="2"/></g>
-          <g transform="rotate(-9 150 175)">
-            <path d="M12 176l-16 -12v46l16 -12z" fill="#3a4048" stroke-width="3.5"/>
-            <rect x="10" y="162" width="238" height="34" rx="8" fill="url(#mt)" stroke-width="5"/>
-            <rect x="44" y="162" width="11" height="34" fill="#262e14" stroke-width="2.5"/><rect x="196" y="162" width="11" height="34" fill="#262e14" stroke-width="2.5"/>
-            <path d="M22 170h214" stroke="#c3d08a" stroke-width="2.5" opacity=".5"/>
-            <rect x="106" y="140" width="50" height="15" rx="4" fill="url(#mm)" stroke-width="3.5"/><circle cx="156" cy="147" r="6.5" fill="#7fe0ff" stroke-width="3"/><path d="M120 155v7M140 155v7" stroke-width="4"/>
-            <path d="M248 165h12l24 14-24 14h-12z" fill="url(#mr)" stroke-width="4"/><path d="M254 169v20" stroke="#ffd23f" stroke-width="3"/>
+          <path d="M156 79L202 63V50H156z" fill="#ea8c97" stroke="none" clip-path="url(#me2)"/><path d="M158 78l42 -14" stroke-width="4"/>
+          <path d="M116 58l34 14" stroke-width="7"/><path d="M156 68l50 -20" stroke-width="7"/>
+          <path d="M140 108q34 22 66-4" fill="none" stroke-width="4"/>
+          <g clip-path="url(#mclip)"><rect x="136" y="100" width="76" height="30" fill="#fff" stroke="none"/><rect x="176" y="100" width="9" height="30" fill="#ffcf3a" stroke="none"/><path d="M154 104v18M165 106v18M176 106v18M186 104v18M196 102v18" stroke-width="1.6"/></g>
+          <path d="M140 108q34 22 66-4l-2 12q-30 20-62 2z" fill="none" stroke-width="3"/>
+          <path d="M136 104q-4 3-5 8M209 100q4 2 5 7" fill="none" stroke-width="2.5"/>
+          <path d="M184 152l-62 82" stroke="#3a2614" stroke-width="15"/><path d="M184 152l-62 82" stroke="#6b4a26" stroke-width="10"/>
+          <g fill="#e2b445" stroke-width="1.8"><rect x="166" y="166" width="7" height="14" rx="3" transform="rotate(37 169 173)"/><rect x="156" y="180" width="7" height="14" rx="3" transform="rotate(37 159 187)"/></g>
+          <path d="M114 150q-34 10-30 44" fill="none" stroke-width="32"/><path d="M114 150q-34 10-30 44" fill="none" stroke="url(#mu)" stroke-width="24"/>
+          <ellipse cx="94" cy="164" rx="18" ry="12" transform="rotate(-60 94 164)" fill="url(#mu)" stroke-width="3.5"/>
+          <path d="M84 194q18 10 40 6" fill="none" stroke-width="28"/><path d="M84 194q18 10 40 6" fill="none" stroke="url(#mu)" stroke-width="21"/>
+          <path d="M186 152q34 12 36 46" fill="none" stroke-width="34"/><path d="M186 152q34 12 36 46" fill="none" stroke="url(#mu)" stroke-width="26"/>
+          <ellipse cx="208" cy="164" rx="22" ry="14" transform="rotate(30 208 164)" fill="url(#mu)" stroke-width="3.5"/><path d="M198 158q8-6 16 2" stroke="#a84a60" stroke-width="2" fill="none"/>
+          <g>
+            <rect x="112" y="178" width="118" height="24" rx="7" fill="url(#mm)" stroke-width="4.5"/>
+            <path d="M122 184h96" stroke="#eef2f6" stroke-width="2" opacity=".6"/>
+            <rect x="150" y="170" width="44" height="10" rx="3" fill="#3a3f46" stroke-width="3"/>
+            <path d="M228 182h22l10 4v8l-10 4h-22z" fill="#2a2f36" stroke-width="4"/>
+            <rect x="258" y="183" width="10" height="14" rx="2" fill="#1a1d22" stroke-width="3"/>
+            <path d="M136 202l-6 18h14l4-18" fill="#3a2614" stroke-width="3.5"/>
+            <ellipse cx="270" cy="198" rx="3" ry="4" fill="#6ad0ff" stroke="none" class="mpil"/>
           </g>
-          <g transform="translate(70 196)"><ellipse rx="15" ry="13" fill="url(#mu)" stroke-width="3.5"/><path d="M-8 -6v10M-2 -8v12M4 -8v12M10 -5v9" stroke-width="2"/></g>
-          <g transform="translate(222 178)"><ellipse rx="16" ry="14" fill="url(#mu)" stroke-width="3.5"/><path d="M-9 -7v11M-3 -9v13M3 -9v13M9 -6v10" stroke-width="2"/></g>
-          <g fill="#c8c2ba" stroke="none" opacity=".55"><circle cx="290" cy="150" r="6"/><circle cx="295" cy="136" r="8"/><circle cx="289" cy="119" r="10"/></g>
+          <g transform="translate(124 200)"><ellipse rx="15" ry="13" fill="url(#mu)" stroke-width="3.5"/><path d="M-8 -6v10M-2 -8v12M4 -8v12M10 -5v9" stroke-width="2"/></g>
+          <g transform="translate(222 200)"><ellipse rx="16" ry="14" fill="url(#mu)" stroke-width="3.5"/><path d="M-9 -7v11M-3 -9v13M3 -9v13M9 -6v10" stroke-width="2"/></g>
         </g>
-      </svg></div>
-      <p class="lead">Timovi crva, razoriv teren, špilje i bunkeri, mitraljez, zračni napad i paketi iz aviona. Sruši protivnički tim prije nego on sruši tvoj.</p>
+        <g class="mfl" stroke="none">
+          <path class="f1" d="M268 190C292 168 330 164 386 176C350 182 348 196 384 206C330 214 292 212 268 190z" fill="url(#fo)"/>
+          <path class="f2" d="M268 190C288 176 318 174 352 182C330 188 330 194 350 200C318 206 288 204 268 190z" fill="url(#fo)"/>
+          <path class="f3" d="M268 190C282 182 300 182 322 186C306 190 306 192 320 195C300 198 282 198 268 190z" fill="url(#fi)"/>
+          <circle class="e1" cx="300" cy="182" r="3" fill="#ffcf5a"/><circle class="e2" cx="300" cy="196" r="2.4" fill="#ff8a2a"/><circle class="e3" cx="300" cy="188" r="2" fill="#fff0a0"/>
+        </g>
+      </svg>
+      <div class="set">
       <div class="row"><span class="lbl">Način</span><div class="seg" id="modeSeg"><button class="btn on" data-m="cpu">Protiv računala</button><button class="btn" data-m="pvp">2 igrača</button><button class="btn" data-m="online">Na daljinu</button></div></div>
       <div class="row" id="diffRow"><span class="lbl">Težina</span><div class="seg" id="diffSeg"><button class="btn" data-d="0">Lagano</button><button class="btn on" data-d="1">Normalno</button><button class="btn" data-d="2">Teško</button></div></div>
       <div class="row" id="wptRow"><span class="lbl">Crvi</span><div class="seg" id="wptSeg"><button class="btn" data-n="1">1 po timu</button><button class="btn on" data-n="2">2 po timu</button><button class="btn" data-n="3">3 po timu</button></div></div>
       <div class="row"><span class="lbl">Zvuk</span><div class="seg"><button class="btn on" id="musB">Glazba</button><button class="btn on" id="sfxB">Efekti</button></div></div>
-      <div class="lbl">Mapa</div>
-      <div class="maps" id="maps"></div>
-      <button class="btn go big" id="play">Igraj</button>
-      <div id="netBox" hidden>
-        <div class="row"><button class="btn go big" id="host">Napravi igru</button><span class="or">ili</span><input class="inp" id="codeIn" maxlength="4" placeholder="KOD" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kod igre"><button class="btn big" id="joinBtn">Pridruži se</button></div>
-        <p class="note" id="netMsg">Svatko igra na svom mobitelu. Jedan napravi igru i odabere mapu i broj crva, drugi upiše kod.</p>
-      </div>
       <details class="how"><summary>Kako se igra</summary><ol>
         <li><b>Potez.</b> Timovi igraju naizmjence, crv po crv. Imaš 40 s za kretanje i gađanje, a nakon hica još 4 s za bijeg.</li>
         <li><b>Kretanje.</b> Strelice dolje lijevo za hod, gumb za skok. Dva brza pritiska na skok rade salto unatrag.</li>
         <li><b>Konopac.</b> Pritisni gumb s konopcem, povuci prstom u smjeru i pusti. Strelicama se njišeš, ▲ i ▼ penju i spuštaju, a skok otpušta konopac.</li>
         <li><b>Ciljanje.</b> Bazuka, granate, mitraljez i konopac: povuci prstom prema cilju i pusti. Duži potez znači jači hitac. Udarac, dinamit, mina i bušilica: dodirni ekran. Zračni napad i teleport: dodirni cilj na mapi.</li>
-        <li><b>Kopanje.</b> Plamenik prokopa tunel u smjeru povlačenja, a bušilica buši ravno dolje.</li>
+        <li><b>Kopanje.</b> Bušilica buši ravno dolje i otvara tunel.</li>
         <li><b>Skrovišta.</b> Špilje, tuneli i bunkeri štite od izravnih hitaca. Beton i čelik se teže ruše od zemlje.</li>
         <li><b>Special delivery.</b> Avion povremeno baci paket: prvu pomoć (+25 HP) ili oružje, ponekad i Mega bombu. Dođi do paketa da ga pokupiš.</li>
         <li><b>Voda je smrtonosna.</b> Nakon 12 krugova nastupa iznenadna smrt i voda raste.</li>
         <li><b>Pogled.</b> Dva prsta pomiču i zumiraju kameru, a gumb u gornjem kutu prikazuje cijelu mapu.</li>
       </ol></details>
+      </div>
+      <div class="mapcol"><div class="lbl">Mapa</div>
+      <div class="maps" id="maps"></div>
+      <div class="go"><button class="btn go big" id="play">Igraj</button>
+      <div id="netBox" hidden>
+        <div class="row"><button class="btn go big" id="host">Napravi igru</button><span class="or">ili</span><input class="inp" id="codeIn" maxlength="4" placeholder="KOD" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kod igre"><button class="btn big" id="joinBtn">Pridruži se</button></div>
+        <p class="note" id="netMsg">Svatko igra na svom mobitelu. Jedan napravi igru i odabere mapu i broj crva, drugi upiše kod.</p>
+      </div>
+      </div></div>
+      
     </div>
   </div>
 
@@ -1406,6 +1464,8 @@ $('resume').onclick=()=>{paused=false;$('pause').hidden=true};
 $('musB').onclick=$('musP').onclick=()=>{audioInit();setMus(!MUS.on)};$('sfxB').onclick=$('sfxP').onclick=()=>setSfx(muted);
 addEventListener('pointerdown',()=>audioInit(),{capture:true});addEventListener('keydown',()=>audioInit(),{capture:true});
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
+function goFS(){const d=document.documentElement;try{if(!document.fullscreenElement&&d.requestFullscreen&&!matchMedia('(display-mode: fullscreen)').matches)d.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
+document.addEventListener('pointerup',function fs1(){goFS();document.removeEventListener('pointerup',fs1)});
 $('rotOk').onclick=()=>{rotOk=true;$('rot').hidden=true};
 const CODE_CH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 $('host').onclick=()=>{let c='';for(let i=0;i<4;i++)c+=CODE_CH[Math.random()*CODE_CH.length|0];netOpen('h',c)};
@@ -1445,7 +1505,7 @@ requestAnimationFrame(loop);
 </script>
 
 <div id="upd" hidden style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:#ffd23f;color:#1f1a17;border:3px solid #1f1a17;border-radius:14px;padding:10px 14px;font:800 15px Nunito,sans-serif;box-shadow:0 4px 0 #1f1a17;display:flex;gap:10px;align-items:center">Nova verzija igre je spremna <button id="updBtn" style="font:inherit;background:#6bd04f;border:2px solid #1f1a17;border-radius:10px;padding:6px 12px">Osvježi</button></div>
-<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.0.1</div>
+<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.0.2</div>
 <script>
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
