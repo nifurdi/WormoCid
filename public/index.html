@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <script>
-window.APP_V='1.4.27';
+window.APP_V='1.4.28';
 /* online preko vlastitog poslužitelja (WebSocket), isto sučelje kao "room" */
 window.wsRoom=function(){return{join:function(name){return new Promise((res,rej)=>{
  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';let ws;try{ws=new WebSocket(url)}catch(e){rej(e);return}
@@ -397,6 +397,7 @@ h2{font:34px/1.05 'Lilita One',sans-serif;margin:0 0 6px}
         <li><b>Potez.</b> Timovi igraju naizmjence, crv po crv. Imaš 40 s za kretanje i gađanje, a nakon hica još 4 s za bijeg.</li>
         <li><b>Kretanje.</b> Strelice dolje lijevo za hod, gumb za skok. Dva brza pritiska na skok rade salto unatrag.</li>
         <li><b>Konopac.</b> Pritisni gumb s konopcem, povuci prstom u smjeru i pusti. Strelicama se njišeš, ▲ i ▼ penju i spuštaju, a skok otpušta konopac.</li>
+        <li><b>Tipkovnica.</b> A/D ili ←/→ hodanje, W ili ↑ skok, S ili ↓ salto unatrag (na užetu W/S penje i spušta), R uže, Q oružja, 1–0 brzi odabir oružja.</li>
         <li><b>Ciljanje.</b> Bazuka, granate, mitraljez i konopac: povuci prstom prema cilju i pusti. Duži potez znači jači hitac. Udarac, dinamit, mina i bušilica: dodirni ekran. Zračni napad i teleport: dodirni cilj na mapi. Grede: dodirni mjesto, okreni ↺ ↻ i potvrdi ✓.</li>
         <li><b>Kopanje.</b> Bušilica buši tunel u smjeru povlačenja. Kad izbije na zrak, crv padne.</li><li><b>Dinamit i mina.</b> Povuci i pusti da ih baciš ili dvaput dodirni da ih samo spustiš.</li><li><b>Pomoć bez trošenja poteza:</b> padobran, jetpack (▲ potisak) i lijestve (čelična greda u smjeru povlačenja).</li><li><b>Šišmiš</b> sam leti do cilja, a <b>palica</b> odbaci crva do tebe daleko u smjeru udarca.</li><li><b>Oružja</b> su u tablici po redovima (Pomoć, F1–F12). Zatamnjena dobivaš iz paketa.</li><li><b>Do 4 tima:</b> crveni, plavi, žuti i zeleni, i na istom mobitelu i na daljinu.</li>
         <li><b>Skrovišta.</b> Špilje, tuneli i bunkeri štite od izravnih hitaca. Beton i čelik se teže ruše od zemlje.</li>
@@ -2063,11 +2064,12 @@ $('ropeB').onclick=()=>{if(!ctrl(curT)||S!=='aim')return;const w=act();if(w.rope
 for(const[id,d]of[['upB',-1],['dnB',1]]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();ropeDir=d});for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>{if(ropeDir===d)ropeDir=0})}
 $('wgrid').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b.disabled||!ctrl(curT)||S!=='aim')return;if(b.dataset.w==='konopac'&&weapon!=='konopac')prevW=weapon;weapon=b.dataset.w;tgtSel=null;renderW();$('wm').hidden=true});
 $('zoomBtn').onclick=()=>{cam.ov=!cam.ov;cam.man=0};
-addEventListener('keydown',e=>{if(paused||!ctrl(curT))return;if(!(S==='aim'||S==='retreat'))return;
+const WASD={KeyA:'ArrowLeft',KeyD:'ArrowRight',KeyW:'ArrowUp',KeyS:'ArrowDown'};const keyOf=e=>(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))?'':WASD[e.code]||e.key;
+addEventListener('keydown',e0=>{if(paused||!ctrl(curT))return;if(!(S==='aim'||S==='retreat'))return;const e={key:keyOf(e0),repeat:e0.repeat,preventDefault:()=>e0.preventDefault()};
  const aw=act();if(aw&&aw.rope&&(e.key==='ArrowUp'||e.key==='ArrowDown')){ropeDir=e.key==='ArrowUp'?-1:1;return}if(e.key==='r'){$('ropeB').click();return}
- if(e.key==='ArrowLeft')moveDir=-1;else if(e.key==='ArrowRight')moveDir=1;else if(e.key==='Enter'||e.key==='ArrowUp'){if(!e.repeat)jump(act(),false)}else if(e.key==='Backspace'){e.preventDefault();jump(act(),true)}
+ if(e.key==='ArrowLeft')moveDir=-1;else if(e.key==='ArrowRight')moveDir=1;else if(e.key==='Enter'||e.key==='ArrowUp'){if(!e.repeat)jump(act(),false)}else if(e.key==='Backspace'||e.key==='ArrowDown'){e.preventDefault();if(!e.repeat)jump(act(),true)}
  else if(S==='aim'&&e.key==='q')$('wbtn').click();else if(S==='aim'&&/^[0-9]$/.test(e.key)){const k=WORDER[(+e.key+9)%10];if(ammo[curT][k]!==0){weapon=k;renderW()}}});
-addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')moveDir=0;if(e.key==='ArrowUp'||e.key==='ArrowDown')ropeDir=0});
+addEventListener('keyup',e0=>{const e={key:keyOf(e0)};if(e.key==='ArrowLeft'||e.key==='ArrowRight')moveDir=0;if(e.key==='ArrowUp'||e.key==='ArrowDown')ropeDir=0});
 
 /* ---------- menu ---------- */
 const NAMES_M=[...MAPS.map(m=>m.name),'Nasumična'];
@@ -2160,7 +2162,7 @@ requestAnimationFrame(loop);
 </script>
 
 <div id="upd" hidden style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:#ffd23f;color:#1f1a17;border:3px solid #1f1a17;border-radius:14px;padding:10px 14px;font:800 15px Nunito,sans-serif;box-shadow:0 4px 0 #1f1a17;display:flex;gap:10px;align-items:center">Nova verzija igre je spremna <button id="updBtn" style="font:inherit;background:#6bd04f;border:2px solid #1f1a17;border-radius:10px;padding:6px 12px">Osvježi</button></div>
-<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.4.27</div>
+<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.4.28</div>
 <script>
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
