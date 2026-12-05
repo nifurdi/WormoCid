@@ -21,11 +21,11 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/** WormoCid: igra s https://wormocid.onrender.com u prozoru preko cijelog ekrana.
+/** WormoCid: igra s https://nifurdi.github.io/WormoCid/ u prozoru preko cijelog ekrana.
  *  Igra se ažurira sama jer se uvijek učitava najnovija verzija sa stranice. */
 public class MainActivity extends Activity {
-    private static final String URL = "https://wormocid.onrender.com/";
-    private static final String HOST = "wormocid.onrender.com";
+    private static final String URL = "https://nifurdi.github.io/WormoCid/";
+    private static final String HOST = "nifurdi.github.io";
     private WebView web;
     private TextView splash;
 
@@ -73,7 +73,7 @@ public class MainActivity extends Activity {
                 if (req.isForMainFrame()) {
                     v.loadDataWithBaseURL(null,
                         "<html><body style='background:#0c0707;color:#ffd23f;font:20px sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center'>"
-                        + "<div>Nema interneta ili se poslužitelj budi.<br><br><button style='font:20px sans-serif;padding:12px 28px;border-radius:12px;border:3px solid #1f1a17;background:#6bd04f' onclick=\"location.href='" + URL + "'\">Pokušaj ponovno</button></div></body></html>",
+                        + "<div>Nema interneta ili stranica nije dostupna.<br><br><button style='font:20px sans-serif;padding:12px 28px;border-radius:12px;border:3px solid #1f1a17;background:#6bd04f' onclick=\"location.href='" + URL + "'\">Pokušaj ponovno</button></div></body></html>",
                         "text/html", "utf-8", null);
                 }
             }

@@ -11,7 +11,7 @@ Igra se protiv računala, udvoje na istom mobitelu ili **online** – svatko na 
 
 ## Objava (jednom)
 
-**Render.com:** New → Blueprint → odaberi ovaj repo (koristi `render.yaml`). Igra će biti na `https://wormocid-xxxx.onrender.com`.
+**Igra:** https://nifurdi.github.io/WormoCid/ (GitHub Pages, grana `gh-pages` se puni sama iz `public/`). Online igra ide preko besplatnog javnog MQTT posrednika (HiveMQ, rezerva EMQX), pa vlastiti poslužitelj nije potreban. `server.js` i `render.yaml` ostaju kao rezerva (`?ws`).
 
 ## Lokalno
 
