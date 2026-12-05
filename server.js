@@ -6,6 +6,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 
 const PORT = process.env.PORT || 3000;
 const PUB = path.join(__dirname, 'public');
@@ -21,10 +22,20 @@ const server = http.createServer((req, res) => {
   if (!file.startsWith(PUB)) { res.writeHead(403); return res.end(); }
   fs.readFile(file, (err, buf) => {
     if (err) { res.writeHead(404); return res.end('404'); }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
-    res.end(buf);
+    // ETag + gzip: ponovno učitavanje bez promjene = 304 (gotovo 0 prometa), inače ~4× manje podataka
+    const etag = '"' + crypto.createHash('sha1').update(buf).digest('base64').slice(0, 16) + '"';
+    const ext = path.extname(file);
+    const h = { 'Content-Type': MIME[ext] || 'application/octet-stream', 'ETag': etag, 'Vary': 'Accept-Encoding',
+      'Cache-Control': ext === '.png' ? 'public, max-age=604800' : 'no-cache' };
+    if (req.headers['if-none-match'] === etag) { res.writeHead(304, h); return res.end(); }
+    if (ext !== '.png' && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+      let z = GZ.get(file); if (!z || z.etag !== etag) { z = { etag, buf: zlib.gzipSync(buf, { level: 9 }) }; GZ.set(file, z); }
+      h['Content-Encoding'] = 'gzip'; res.writeHead(200, h); return res.end(z.buf);
+    }
+    res.writeHead(200, h); res.end(buf);
   });
 });
+const GZ = new Map();
 
 /* ---------- minimalni WebSocket (RFC 6455) ---------- */
 function wsSend(sock, str) {
