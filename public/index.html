@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <script>
-window.APP_V='1.4.20';
+window.APP_V='1.4.21';
 /* online preko vlastitog poslužitelja (WebSocket), isto sučelje kao "room" */
 window.wsRoom=function(){return{join:function(name){return new Promise((res,rej)=>{
  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';let ws;try{ws=new WebSocket(url)}catch(e){rej(e);return}
@@ -426,7 +426,7 @@ const MAPS=[
  {name:'Svemir',sub:'Asteroidi, niska gravitacija i NLO',sky:['#05030f','#1c1240'],far:['#3a2a6a','#241a48'],e:['#a9a9b8','#3e3e4c'],rock:'#6c7080',grass:'#d9dbe6',water:'#5a1fa0',sun:'#e8f0ff',dark:1,space:1,void:1,grav:.55,gen:genSpace},
  {name:'Smetlište',sub:'Kemikalije, otpad i smrdljivi dim',sky:['#3f402a','#a39a66'],far:['#6b634a','#4a4434'],e:['#5a4630','#211810'],rock:'#77705e',grass:'#6f7a34',water:'#4f8a1c',sun:'#e6dc98',toxic:1,gen:genDump}
 ];
-const WCATS=[['Pomoć',['jetpack','niskagrav','brzihod','laser','nevidljiv']],['F1',['bazuka','navrak','minobacac','sismis','ovcatop']],['F2',['granata','kazetna','banana','sjekira','potres']],['F3',['sacmarica','pistolj','uzi','mitraljez','luk']],['F4',['vudarac','zmaj','kamikaza','bombas','udarac']],['F5',['dinamit','mina','ovca','superovca','krtica']],['F6',['zracni','napalm','posta','minanapad','krtice']],['F7',['busilica','lijestve','palica','grede']],['F8',['konopac','bungee','padobran','teleport','vaga']],['F9',['superbanana','svgranata','bacac','teta','mega']],['F10',['molotov','tvor','vaza','ovcenapad','tepih']],['F11',['krava','baka','magarac','nuklear','armagedon']],['F12',['odabir','led','carmetak','meteor','ledena']]];
+const WCATS=[['Pomoć',['jetpack','brzihod']],['F1',['bazuka','sismis']],['F2',['granata','kazetna','banana','potres']],['F3',['uzi','mitraljez','luk']],['F4',['vudarac','zmaj','kamikaza','bombas','udarac']],['F5',['dinamit','mina','ovca','superovca','krtica']],['F6',['zracni','napalm','posta','minanapad','krtice']],['F7',['busilica','lijestve','palica','grede']],['F8',['konopac','padobran','teleport','vaga']],['F9',['superbanana','svgranata','bacac','mega']],['F10',['molotov','tvor','vaza','ovcenapad']],['F11',['krava','baka','nuklear','armagedon']],['F12',['odabir','led','meteor','ledena']]];
 const WORDER=WCATS.flatMap(c=>c[1]);
 const WP={
  konopac:{n:'Konopac',kind:'dir',d:'Ispali konopac u smjeru i njiši se strelicama. ▲ ▼ penju i spuštaju, skok ga otpušta. Ne troši potez.'},
@@ -495,8 +495,8 @@ const WP={
  carmetak:{n:'Čarobni metak',kind:'target',d:'Dodirni cilj i metak sam nađe crva najbližeg tom mjestu.'},
  teleport:{n:'Teleport',kind:'target',d:'Premjesti crva. Dodirni slobodno mjesto. Završava potez.'}
 };
-const AMMO0={niskagrav:1,brzihod:1,laser:1,nevidljiv:0,navrak:2,minobacac:2,ovcatop:1,banana:1,sjekira:1,potres:0,sacmarica:-1,pistolj:2,uzi:2,luk:2,vudarac:1,zmaj:1,kamikaza:1,bombas:0,ovca:1,superovca:1,krtica:1,napalm:1,posta:1,minanapad:1,krtice:1,grede:1,bungee:1,vaga:0,superbanana:0,svgranata:0,teta:1,molotov:2,tvor:1,vaza:1,ovcenapad:0,tepih:0,krava:0,baka:1,magarac:0,nuklear:0,armagedon:0,odabir:1,led:1,carmetak:1,padobran:2,jetpack:1,lijestve:2,palica:1,sismis:1,konopac:-1,plamenik:3,busilica:3,bacac:2,bazuka:-1,granata:-1,kazetna:2,mega:0,mitraljez:2,udarac:-1,dinamit:1,mina:2,zracni:1,meteor:1,ledena:1,teleport:1};
-const POOL=[['superbanana',6],['svgranata',6],['armagedon',3],['nuklear',3],['magarac',4],['krava',6],['ovcenapad',6],['tepih',6],['vaga',4],['potres',5],['bombas',4],['nevidljiv',5],['navrak',8],['ovca',8],['banana',8],['napalm',6],['sismis',12],['jetpack',8],['palica',8],['padobran',6],['lijestve',6],['meteor',12],['ledena',12],['bacac',12],['busilica',8],['mega',16],['zracni',18],['kazetna',16],['dinamit',14],['mitraljez',16],['teleport',10],['mina',10]];
+const AMMO0={brzihod:1,banana:1,potres:0,uzi:2,luk:2,vudarac:1,zmaj:1,kamikaza:1,bombas:0,ovca:1,superovca:1,krtica:1,napalm:1,posta:1,minanapad:1,krtice:1,grede:1,vaga:0,superbanana:0,svgranata:0,molotov:2,tvor:1,vaza:1,ovcenapad:0,krava:0,baka:1,nuklear:0,armagedon:0,odabir:1,led:1,padobran:2,jetpack:1,lijestve:2,palica:1,sismis:1,konopac:-1,plamenik:3,busilica:3,bacac:2,bazuka:-1,granata:-1,kazetna:2,mega:0,mitraljez:2,udarac:-1,dinamit:1,mina:2,zracni:1,meteor:1,ledena:1,teleport:1};
+const POOL=[['superbanana',6],['svgranata',6],['armagedon',3],['nuklear',3],['krava',6],['ovcenapad',6],['vaga',4],['potres',5],['bombas',4],['ovca',8],['banana',8],['napalm',6],['sismis',12],['jetpack',8],['palica',8],['padobran',6],['lijestve',6],['meteor',12],['ledena',12],['bacac',12],['busilica',8],['mega',16],['zracni',18],['kazetna',16],['dinamit',14],['mitraljez',16],['teleport',10],['mina',10]];
 const PD={
  meteor:{r:62,d:34,g:.55,trail:1},ledena:{r:28,d:20,g:.75},shard:{r:13,d:9},
  flame:{ng:1},
@@ -2105,7 +2105,7 @@ requestAnimationFrame(loop);
 </script>
 
 <div id="upd" hidden style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:#ffd23f;color:#1f1a17;border:3px solid #1f1a17;border-radius:14px;padding:10px 14px;font:800 15px Nunito,sans-serif;box-shadow:0 4px 0 #1f1a17;display:flex;gap:10px;align-items:center">Nova verzija igre je spremna <button id="updBtn" style="font:inherit;background:#6bd04f;border:2px solid #1f1a17;border-radius:10px;padding:6px 12px">Osvježi</button></div>
-<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.4.20</div>
+<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.4.21</div>
 <script>
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
