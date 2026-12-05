@@ -1,5 +1,5 @@
 // WormoCid service worker – iz spremišta (štedi promet); nova verzija = novo spremište, a igra je otkriva preko version.json
-const C='wormocid-1.4.27';
+const C='wormocid-1.4.28';
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./version.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
