@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <script>
-window.APP_V='1.4.28';
+window.APP_V='1.4.29';
 /* online preko vlastitog poslužitelja (WebSocket), isto sučelje kao "room" */
 window.wsRoom=function(){return{join:function(name){return new Promise((res,rej)=>{
  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';let ws;try{ws=new WebSocket(url)}catch(e){rej(e);return}
@@ -2162,11 +2162,18 @@ requestAnimationFrame(loop);
 </script>
 
 <div id="upd" hidden style="position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;background:#ffd23f;color:#1f1a17;border:3px solid #1f1a17;border-radius:14px;padding:10px 14px;font:800 15px Nunito,sans-serif;box-shadow:0 4px 0 #1f1a17;display:flex;gap:10px;align-items:center">Nova verzija igre je spremna <button id="updBtn" style="font:inherit;background:#6bd04f;border:2px solid #1f1a17;border-radius:10px;padding:6px 12px">Osvježi</button></div>
-<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.4.28</div>
+<div style="position:fixed;right:8px;bottom:6px;font:700 11px Nunito,sans-serif;color:rgba(255,255,255,.35);z-index:2;pointer-events:none">v1.4.29</div>
 <script>
 (function(){
  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
- const upd=document.getElementById('upd');const SW=navigator.serviceWorker;function freshReload(){let gone=false;const go=()=>{if(!gone){gone=true;location.reload()}};if(SW&&SW.controller){SW.addEventListener('controllerchange',go,{once:true});SW.getRegistration().then(g=>g?g.update():go()).catch(go);setTimeout(go,6000)}else go()}document.getElementById('updBtn').onclick=freshReload;
+ const upd=document.getElementById('upd');const SW=navigator.serviceWorker;let reloading=false;async function freshReload(){if(reloading)return;reloading=true;const b=document.getElementById('updBtn');if(b){b.textContent='Osvježavam…';b.disabled=true}
+   const go=()=>location.reload();setTimeout(go,8000);
+   try{const t=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
+    await t(Promise.all([
+     window.caches?caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k)))):0,
+     SW?SW.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))):0]),3000);
+    await t(Promise.all(['./','index.html','sw.js'].map(u=>fetch(u,{cache:'reload'}).catch(()=>{}))),4000)}catch(e){}
+   go()}document.getElementById('updBtn').onclick=freshReload;
  let busy=false;async function check(){if(busy)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
    if(j.v&&j.v!==window.APP_V){const inMenu=!document.getElementById('menu').hidden||!document.getElementById('over').hidden;let done=null;try{done=sessionStorage.getItem('rl')}catch(e){}if(inMenu&&done!==j.v){try{sessionStorage.setItem('rl',j.v)}catch(e){}setTimeout(freshReload,1500)}else{upd.hidden=false;if(SW)SW.getRegistration().then(g=>g&&g.update()).catch(()=>{})}}}catch(e){}busy=false}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,5*60*1000);setTimeout(check,3000);
